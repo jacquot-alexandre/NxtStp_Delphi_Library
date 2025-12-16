@@ -1,0 +1,65 @@
+package NxtStp.XPlatform.Libraries.JOSEJWTLibWrapper;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS ON}
+{$RANGECHECKS ON}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  IndySystem,
+  IndyProtocols,
+  IndyCore;
+
+contains
+  JOSE.Encoding.Base64 in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Encoding.Base64.pas',
+  JOSE.Hashing.HMAC in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Hashing.HMAC.pas',
+  JOSE.OpenSSL.Headers in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.OpenSSL.Headers.pas',
+  JOSE.Signing.Base in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Signing.Base.pas',
+  JOSE.Signing.ECDSA in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Signing.ECDSA.pas',
+  JOSE.Signing.RSA in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Signing.RSA.pas',
+  JOSE.Types.Arrays in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Types.Arrays.pas',
+  JOSE.Types.Bytes in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Types.Bytes.pas',
+  JOSE.Types.JSON in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Types.JSON.pas',
+  JOSE.Types.Utils in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\Common\JOSE.Types.Utils.pas',
+  JOSE.Builder in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Builder.pas',
+  JOSE.Consumer in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Consumer.pas',
+  JOSE.Consumer.Validators in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Consumer.Validators.pas',
+  JOSE.Context in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Context.pas',
+  JOSE.Core.Base in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.Base.pas',
+  JOSE.Core.Builder in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.Builder.pas',
+  JOSE.Core.JWA.Compression in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWA.Compression.pas',
+  JOSE.Core.JWA.Encryption in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWA.Encryption.pas',
+  JOSE.Core.JWA.Factory in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWA.Factory.pas',
+  JOSE.Core.JWA in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWA.pas',
+  JOSE.Core.JWA.Signing in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWA.Signing.pas',
+  JOSE.Core.JWE in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWE.pas',
+  JOSE.Core.JWK in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWK.pas',
+  JOSE.Core.JWS in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWS.pas',
+  JOSE.Core.JWT in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.JWT.pas',
+  JOSE.Core.Parts in '..\SymbolicLinks\Libraries\delphi-jose-jwt\Source\JOSE\JOSE.Core.Parts.pas',
+  NxtStp.XPlatform.Libraries.JOSEJWTLibWrapperU in 'NxtStp.XPlatform.Libraries.JOSEJWTLibWrapperU.pas';
+
+end.

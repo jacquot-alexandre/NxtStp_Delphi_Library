@@ -1,0 +1,2 @@
+mklink /J C:\GitDir\GitHub\Libraries\ajacquot\NxtStp.XPlatform.Libraries\SymbolicLinks\Libraries\delphi-jose-jwt C:\GitDir\GitHub\Libraries\prossi\delphi-jose-jwt
+mklink /J C:\GitDir\GitHub\Libraries\ajacquot\NxtStp.XPlatform.Libraries\SymbolicLinks\Libraries\delphi-event-bus C:\GitDir\GitHub\Libraries\dspinetti\delphi-event-bus

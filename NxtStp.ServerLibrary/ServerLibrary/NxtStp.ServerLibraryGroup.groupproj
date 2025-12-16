@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{ED74C5D2-6B23-4ADF-B7DD-91DCA4039B07}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="NxtStp.ServerLibrary.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\ServerLibraryTests\NxtStp.ServerLibraryTests.dproj">
+            <Dependencies>NxtStp.ServerLibrary.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="NxtStp_ServerLibrary">
+        <MSBuild Projects="NxtStp.ServerLibrary.dproj"/>
+    </Target>
+    <Target Name="NxtStp_ServerLibrary:Clean">
+        <MSBuild Projects="NxtStp.ServerLibrary.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_ServerLibrary:Make">
+        <MSBuild Projects="NxtStp.ServerLibrary.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NxtStp_ServerLibraryTests" DependsOnTargets="NxtStp.ServerLibrary">
+        <MSBuild Projects="..\ServerLibraryTests\NxtStp.ServerLibraryTests.dproj"/>
+    </Target>
+    <Target Name="NxtStp_ServerLibraryTests:Clean" DependsOnTargets="NxtStp.ServerLibrary:Clean">
+        <MSBuild Projects="..\ServerLibraryTests\NxtStp.ServerLibraryTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_ServerLibraryTests:Make" DependsOnTargets="NxtStp.ServerLibrary:Make">
+        <MSBuild Projects="..\ServerLibraryTests\NxtStp.ServerLibraryTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="NxtStp_ServerLibrary;NxtStp_ServerLibraryTests"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="NxtStp_ServerLibrary:Clean;NxtStp_ServerLibraryTests:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="NxtStp_ServerLibrary:Make;NxtStp_ServerLibraryTests:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

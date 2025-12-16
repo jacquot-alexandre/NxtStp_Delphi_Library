@@ -1,0 +1,84 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{29AE50E8-6BDC-4067-BC70-5BD90CCF1440}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="WebToken\NxtStp.XPlatform.Libraries.JOSEJWTLibWrapper.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="WebTokenTests\NxtStpJOSEJWTLibWrapperTests.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Multithreading\DelphiEventBus\NxtStp.XPlatform.Libraries.DelphiEventBusWrapper.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Multithreading\Utilities\NxtStp.XPlatform.Libraries.Utilities.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="NxtStp.Xplatform.Types.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="NxtStp_XPlatform_Libraries_JOSEJWTLibWrapper">
+        <MSBuild Projects="WebToken\NxtStp.XPlatform.Libraries.JOSEJWTLibWrapper.dproj"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_JOSEJWTLibWrapper:Clean">
+        <MSBuild Projects="WebToken\NxtStp.XPlatform.Libraries.JOSEJWTLibWrapper.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_JOSEJWTLibWrapper:Make">
+        <MSBuild Projects="WebToken\NxtStp.XPlatform.Libraries.JOSEJWTLibWrapper.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NxtStpJOSEJWTLibWrapperTests">
+        <MSBuild Projects="WebTokenTests\NxtStpJOSEJWTLibWrapperTests.dproj"/>
+    </Target>
+    <Target Name="NxtStpJOSEJWTLibWrapperTests:Clean">
+        <MSBuild Projects="WebTokenTests\NxtStpJOSEJWTLibWrapperTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStpJOSEJWTLibWrapperTests:Make">
+        <MSBuild Projects="WebTokenTests\NxtStpJOSEJWTLibWrapperTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_DelphiEventBusWrapper">
+        <MSBuild Projects="Multithreading\DelphiEventBus\NxtStp.XPlatform.Libraries.DelphiEventBusWrapper.dproj"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_DelphiEventBusWrapper:Clean">
+        <MSBuild Projects="Multithreading\DelphiEventBus\NxtStp.XPlatform.Libraries.DelphiEventBusWrapper.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_DelphiEventBusWrapper:Make">
+        <MSBuild Projects="Multithreading\DelphiEventBus\NxtStp.XPlatform.Libraries.DelphiEventBusWrapper.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_Utilities">
+        <MSBuild Projects="Multithreading\Utilities\NxtStp.XPlatform.Libraries.Utilities.dproj"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_Utilities:Clean">
+        <MSBuild Projects="Multithreading\Utilities\NxtStp.XPlatform.Libraries.Utilities.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_XPlatform_Libraries_Utilities:Make">
+        <MSBuild Projects="Multithreading\Utilities\NxtStp.XPlatform.Libraries.Utilities.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NxtStp_Xplatform_Types">
+        <MSBuild Projects="NxtStp.Xplatform.Types.dproj"/>
+    </Target>
+    <Target Name="NxtStp_Xplatform_Types:Clean">
+        <MSBuild Projects="NxtStp.Xplatform.Types.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_Xplatform_Types:Make">
+        <MSBuild Projects="NxtStp.Xplatform.Types.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="NxtStp_XPlatform_Libraries_JOSEJWTLibWrapper;NxtStpJOSEJWTLibWrapperTests;NxtStp_XPlatform_Libraries_DelphiEventBusWrapper;NxtStp_XPlatform_Libraries_Utilities;NxtStp_Xplatform_Types"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="NxtStp_XPlatform_Libraries_JOSEJWTLibWrapper:Clean;NxtStpJOSEJWTLibWrapperTests:Clean;NxtStp_XPlatform_Libraries_DelphiEventBusWrapper:Clean;NxtStp_XPlatform_Libraries_Utilities:Clean;NxtStp_Xplatform_Types:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="NxtStp_XPlatform_Libraries_JOSEJWTLibWrapper:Make;NxtStpJOSEJWTLibWrapperTests:Make;NxtStp_XPlatform_Libraries_DelphiEventBusWrapper:Make;NxtStp_XPlatform_Libraries_Utilities:Make;NxtStp_Xplatform_Types:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{E5DFFBF8-780E-44A2-9A58-40FE52B7AAAA}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="NxtStp.Windows.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="NxtStp_Windows">
+        <MSBuild Projects="NxtStp.Windows.dproj"/>
+    </Target>
+    <Target Name="NxtStp_Windows:Clean">
+        <MSBuild Projects="NxtStp.Windows.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NxtStp_Windows:Make">
+        <MSBuild Projects="NxtStp.Windows.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="NxtStp_Windows"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="NxtStp_Windows:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="NxtStp_Windows:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
